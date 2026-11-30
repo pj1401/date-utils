@@ -5,6 +5,7 @@
  */
 
 import Day from './Day.js'
+import { toMondayBasedDayOfWeek } from './index.js'
 import Month from './Month.js'
 import TimeInterval from './TimeInterval.js'
 import Week from './Week.js'
@@ -194,5 +195,16 @@ export default class DateUtil {
   removeDays (date: Date, numberOfDays: number): Date {
     const day = new Day(date)
     return day.getPastDate(numberOfDays)
+  }
+
+  /**
+   * Convert the Sunday based number representing the day of the week to Monday based,
+   * i.e. from 0 represents Sunday to 0 represents Monday.
+   * @param {number} sundayBasedDay The day of the week, where 0 represents Sunday as in Date.getDay().
+   * @returns {number} The day of the week where 0 represents Monday.
+   * @throws {RangeError} Throws for numbers outside of range [0, 6].
+   */
+  toMondayBasedDayOfWeek (sundayBasedDay: number): number {
+    return toMondayBasedDayOfWeek(sundayBasedDay)
   }
 }

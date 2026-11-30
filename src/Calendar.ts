@@ -4,6 +4,7 @@ export default class Calendar {
    * i.e. from 0 represents Sunday to 0 represents Monday.
    * @param {number} sundayBasedDay The day of the week, where 0 represents Sunday as in Date.getDay().
    * @returns {number} The day of the week where 0 represents Monday.
+   * @throws {RangeError} Throws for numbers outside of range [0, 6].
    */
   toMondayBasedDayOfWeek (sundayBasedDay: number): number {
     this.#validateNumberIsInRange(sundayBasedDay, 0, 6)

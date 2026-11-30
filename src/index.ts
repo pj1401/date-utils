@@ -1,3 +1,4 @@
+import Calendar from './Calendar.js'
 import DateUtil from './DateUtil.js'
 
 /**
@@ -33,4 +34,16 @@ function getMonthDays (year: number, month: number): number[] {
   return dateUtil.getMonthDays(year, month)
 }
 
-export { DateUtil, getDaysInMonth, getFirstDayOfMonth, getMonthDays }
+/**
+ * Convert the Sunday based number representing the day of the week to Monday based,
+ * i.e. from 0 represents Sunday to 0 represents Monday.
+ * @param {number} sundayBasedDay The day of the week, where 0 represents Sunday as in Date.getDay().
+ * @returns {number} The day of the week where 0 represents Monday.
+ * @throws {RangeError} Throws for numbers outside of range [0, 6].
+ */
+function toMondayBasedDayOfWeek (sundayBasedDay: number): number {
+  const calendar = new Calendar()
+  return calendar.toMondayBasedDayOfWeek(sundayBasedDay)
+}
+
+export { DateUtil, getDaysInMonth, getFirstDayOfMonth, getMonthDays, toMondayBasedDayOfWeek }
