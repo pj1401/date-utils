@@ -6,6 +6,13 @@ export default class Calendar {
    * @returns {number} The day of the week where 0 represents Monday.
    */
   toMondayBasedDayOfWeek (sundayBasedDay: number): number {
+    this.#validateNumberIsInRange(sundayBasedDay, 0, 6)
     return (sundayBasedDay + 6) % 7
+  }
+
+  #validateNumberIsInRange (num: number, start: number, end: number) {
+    if (!(num >= start && num <= end)) {
+      throw new RangeError(`The argument must be between ${start} and ${end}.`)
+    }
   }
 }
