@@ -1,0 +1,34 @@
+import { describe, expect, test } from '@jest/globals'
+import Calendar from '../src/Calendar.js'
+
+describe('Calendar', () => {
+  describe('toMondayBasedDayOfWeek', () => {
+    test('Monday, 19 Oct 2026', () => {
+      const date = new Date(2026, 9, 19)
+      const sundayBasedDay = date.getDay()
+      const calendar = new Calendar()
+      const mondayBasedDay = calendar.toMondayBasedDayOfWeek(sundayBasedDay)
+      expect(mondayBasedDay).toEqual(0)
+    })
+    test('Sunday, 1 Nov 2026', () => {
+      const date = new Date(2026, 10, 1)
+      const sundayBasedDay = date.getDay()
+      const calendar = new Calendar()
+      const mondayBasedDay = calendar.toMondayBasedDayOfWeek(sundayBasedDay)
+      expect(mondayBasedDay).toEqual(6)
+    })
+    test('Friday, 1 Jan 2027', () => {
+      const date = new Date(2027, 0, 1)
+      const sundayBasedDay = date.getDay()
+      const calendar = new Calendar()
+      const mondayBasedDay = calendar.toMondayBasedDayOfWeek(sundayBasedDay)
+      expect(mondayBasedDay).toEqual(4)
+    })
+    test('Throws RangeError for number outside of range [0, 6]', () => {
+      const calendar = new Calendar()
+      expect(() => calendar.toMondayBasedDayOfWeek(7)).toThrow(RangeError)
+      expect(() => calendar.toMondayBasedDayOfWeek(7)).toThrow('The argument must be between 0 and 6.')
+      expect(() => calendar.toMondayBasedDayOfWeek(-1)).toThrow(RangeError)
+    })
+  })
+})
