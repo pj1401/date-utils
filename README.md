@@ -220,6 +220,18 @@ Remove days from the date. The returned date is a different instance from the da
 dateUtil.addDays(new Date('2025-01-03'), 10) // returns a Date object set to 2024-12-24
 ```
 
+### toMondayBasedDayOfWeek
+
+**toMondayBasedDayOfWeek(sundayBasedDay: number): number**
+
+Convert the Sunday based number representing the day of the week to Monday based,
+i.e. from 0 represents Sunday to 0 represents Monday.
+
+```javaScript
+// 0 is Sunday to 6 is Sunday
+dateUtil.toMondayBasedDayOfWeek(0) // returns 6
+```
+
 ## Testing
 
 See [Testing instructions](./docs/testrapport.md#run-tests)
