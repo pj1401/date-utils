@@ -62,5 +62,9 @@ describe('Calendar', () => {
       // @ts-expect-error Testing type guarding.
       expect(() => calendar.getDayOfWeekNames('sv-SE', unsupportedStyle)).toThrow(`Value ${unsupportedStyle} out of range for getDayOfWeekNames style parameter`)
     })
+    test('Throws error for invalid locale', () => {
+      const calendar = new Calendar()
+      expect(() => calendar.getDayOfWeekNames('isThisValidLocale?')).toThrow(RangeError)
+    })
   })
 })
