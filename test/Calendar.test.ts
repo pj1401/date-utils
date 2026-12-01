@@ -69,4 +69,25 @@ describe('Calendar', () => {
       expect(() => calendar.getDayOfWeekNames('isThisValidLocale?')).toThrow(RangeError)
     })
   })
+
+  describe('getMonthNames', () => {
+    test('en-GB', () => {
+      const calendar = new Calendar()
+      const expectedNames = [
+        'January',
+        'February',
+        'March',
+        'April',
+        'May',
+        'June',
+        'July',
+        'August',
+        'September',
+        'October',
+        'November',
+        'December',
+      ]
+      expect(calendar.getMonthNames('en-GB')).toEqual(expectedNames)
+    })
+  })
 })
