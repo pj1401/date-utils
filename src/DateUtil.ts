@@ -4,8 +4,9 @@
  * @version 1.0.0
  */
 
+import { NameStyle, NumericNameStyle } from './Calendar.js'
 import Day from './Day.js'
-import { toMondayBasedDayOfWeek } from './index.js'
+import { getDayOfWeekNames, getMonthNames, toMondayBasedDayOfWeek } from './index.js'
 import Month from './Month.js'
 import TimeInterval from './TimeInterval.js'
 import Week from './Week.js'
@@ -195,6 +196,26 @@ export default class DateUtil {
   removeDays (date: Date, numberOfDays: number): Date {
     const day = new Day(date)
     return day.getPastDate(numberOfDays)
+  }
+
+  /**
+   * Get an array of strings representing the days of the week. Monday based.
+   * @param {string} locale A string with a BCP 47 language tag. The runtime's default locale is used when undefined is passed or when the specified locale identifier is unsupported.
+   * @param {NameStyle} style The representation of the weekday. Possible values are: "long", "short", "narrow". Default is "long".
+   * @returns {string[]} The array with the days of the week
+   */
+  getDayOfWeekNames (locale?: string, style: NameStyle = 'long'): string[] {
+    return getDayOfWeekNames(locale, style)
+  }
+
+  /**
+   * Get an array of strings representing the months.
+   * @param {string} locale A string with a BCP 47 language tag. The runtime's default locale is used when undefined is passed or when the specified locale identifier is unsupported.
+   * @param {NameStyle} style The representation of the month. Possible values are: "long", "short", "narrow". Default is "long".
+   * @returns {string[]} The array with the months.
+   */
+  getMonthNames (locale?: string, style: NameStyle | NumericNameStyle = 'long'): string[] {
+    return getMonthNames(locale, style)
   }
 
   /**

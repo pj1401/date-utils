@@ -1,5 +1,5 @@
-type NameStyle = 'long' | 'short' | 'narrow'
-type NumericNameStyle = 'numeric' | '2-digit'
+export type NameStyle = 'long' | 'short' | 'narrow'
+export type NumericNameStyle = 'numeric' | '2-digit'
 
 export default class Calendar {
   /**

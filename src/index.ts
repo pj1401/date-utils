@@ -1,4 +1,4 @@
-import Calendar from './Calendar.js'
+import Calendar, { NameStyle, NumericNameStyle } from './Calendar.js'
 import DateUtil from './DateUtil.js'
 
 /**
@@ -35,6 +35,28 @@ function getMonthDays (year: number, month: number): number[] {
 }
 
 /**
+ * Get an array of strings representing the days of the week. Monday based.
+ * @param {string} locale A string with a BCP 47 language tag. The runtime's default locale is used when undefined is passed or when the specified locale identifier is unsupported.
+ * @param {NameStyle} style The representation of the weekday. Possible values are: "long", "short", "narrow". Default is "long".
+ * @returns {string[]} The array with the days of the week
+ */
+function getDayOfWeekNames (locale?: string, style: NameStyle = 'long'): string[] {
+  const calendar = new Calendar()
+  return calendar.getDayOfWeekNames(locale, style)
+}
+
+/**
+ * Get an array of strings representing the months.
+ * @param {string} locale A string with a BCP 47 language tag. The runtime's default locale is used when undefined is passed or when the specified locale identifier is unsupported.
+ * @param {NameStyle} style The representation of the month. Possible values are: "long", "short", "narrow". Default is "long".
+ * @returns {string[]} The array with the months.
+ */
+function getMonthNames (locale?: string, style: NameStyle | NumericNameStyle = 'long'): string[] {
+  const calendar = new Calendar()
+  return calendar.getMonthNames(locale, style)
+}
+
+/**
  * Convert the Sunday based number representing the day of the week to Monday based,
  * i.e. from 0 represents Sunday to 0 represents Monday.
  * @param {number} sundayBasedDay The day of the week, where 0 represents Sunday as in Date.getDay().
@@ -46,4 +68,12 @@ function toMondayBasedDayOfWeek (sundayBasedDay: number): number {
   return calendar.toMondayBasedDayOfWeek(sundayBasedDay)
 }
 
-export { DateUtil, getDaysInMonth, getFirstDayOfMonth, getMonthDays, toMondayBasedDayOfWeek }
+export {
+  DateUtil,
+  getDaysInMonth,
+  getFirstDayOfMonth,
+  getMonthDays,
+  getDayOfWeekNames,
+  getMonthNames,
+  toMondayBasedDayOfWeek,
+}
