@@ -1,6 +1,10 @@
+type NameStyle = 'long' | 'short' | 'narrow'
+
 export default class Calendar {
-  getDaysOfWeekNames () {
-    throw new Error('Method not implemented.')
+  getDayOfWeekNames (locale?: string, style: NameStyle = 'long') {
+    const formatter = new Intl.DateTimeFormat(locale, { weekday: style, timeZone: 'UTC' })
+    // 5 January 2026 is a Monday, so the array starts with Monday
+    return Array.from({ length: 7 }, (_, i) => formatter.format(new Date(Date.UTC(2026, 0, 5 + i))))
   }
 
   /**

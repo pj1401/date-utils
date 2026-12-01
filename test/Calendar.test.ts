@@ -32,8 +32,8 @@ describe('Calendar', () => {
     })
   })
 
-  describe('getDaysOfWeekNames', () => {
-    test('en-GB, long (default locale and style)', () => {
+  describe('getDayOfWeekNames', () => {
+    test('en-GB, long (default style)', () => {
       const calendar = new Calendar()
       const expectedNames = [
         'Monday',
@@ -44,7 +44,7 @@ describe('Calendar', () => {
         'Saturday',
         'Sunday',
       ]
-      expect(calendar.getDaysOfWeekNames()).toEqual(expectedNames)
+      expect(calendar.getDayOfWeekNames('en-GB')).toEqual(expectedNames)
     })
   })
 })
