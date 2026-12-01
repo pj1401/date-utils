@@ -46,5 +46,10 @@ describe('Calendar', () => {
       ]
       expect(calendar.getDayOfWeekNames('en-GB')).toEqual(expectedNames)
     })
+    test('Throws RangeError for unsupported style', () => {
+      const calendar = new Calendar()
+      expect(() => calendar.getDayOfWeekNames('sv-SE', 'notAStyle')).toThrow(RangeError)
+      expect(() => calendar.getDayOfWeekNames('sv-SE', 'notAStyle')).toThrow('Value notAStyle out of range for getDayOfWeekNames style parameter')
+    })
   })
 })
