@@ -48,10 +48,19 @@ describe('Calendar', () => {
     })
     test('Throws RangeError for unsupported style', () => {
       const calendar = new Calendar()
+      const unsupportedStyle = 'notAStyle'
       // @ts-expect-error Testing type guarding.
-      expect(() => calendar.getDayOfWeekNames('sv-SE', 'notAStyle')).toThrow(RangeError)
+      expect(() => calendar.getDayOfWeekNames('sv-SE', unsupportedStyle)).toThrow(RangeError)
       // @ts-expect-error Testing type guarding.
-      expect(() => calendar.getDayOfWeekNames('sv-SE', 'notAStyle')).toThrow('Value notAStyle out of range for getDayOfWeekNames style parameter')
+      expect(() => calendar.getDayOfWeekNames('sv-SE', unsupportedStyle)).toThrow(`Value ${unsupportedStyle} out of range for getDayOfWeekNames style parameter`)
+    })
+    test('Style is lowercase', () => {
+      const calendar = new Calendar()
+      const unsupportedStyle = 'SHORT'
+      // @ts-expect-error Testing type guarding.
+      expect(() => calendar.getDayOfWeekNames('sv-SE', unsupportedStyle)).toThrow(RangeError)
+      // @ts-expect-error Testing type guarding.
+      expect(() => calendar.getDayOfWeekNames('sv-SE', unsupportedStyle)).toThrow(`Value ${unsupportedStyle} out of range for getDayOfWeekNames style parameter`)
     })
   })
 })
