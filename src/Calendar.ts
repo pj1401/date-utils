@@ -33,6 +33,18 @@ export default class Calendar {
   }
 
   /**
+   * Get an array of strings representing the months.
+   * @param {string} locale A string with a BCP 47 language tag. The runtime's default locale is used when undefined is passed or when the specified locale identifier is unsupported.
+   * @param {NameStyle} style The representation of the month. Possible values are: "long", "short", "narrow". Default is "long".
+   * @returns {string[]} The array with the months.
+   */
+  getMonthNames (locale?: string, style: NameStyle = 'long'): string[] {
+    this.#validateNameStyle(style)
+    const formatter = new Intl.DateTimeFormat(locale, { month: style, timeZone: 'UTC' })
+    return Array.from({ length: 12 }, (_, i) => formatter.format(new Date(Date.UTC(2026, i, 1))))
+  }
+
+  /**
    * Convert the Sunday based number representing the day of the week to Monday based,
    * i.e. from 0 represents Sunday to 0 represents Monday.
    * @param {number} sundayBasedDay The day of the week, where 0 represents Sunday as in Date.getDay().
