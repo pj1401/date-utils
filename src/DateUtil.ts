@@ -4,8 +4,8 @@
  * @version 1.0.0
  */
 
+import Calendar, { type NameStyle, type NumericNameStyle } from './Calendar.js'
 import Day from './Day.js'
-import { toMondayBasedDayOfWeek } from './index.js'
 import Month from './Month.js'
 import TimeInterval from './TimeInterval.js'
 import Week from './Week.js'
@@ -14,6 +14,8 @@ import Week from './Week.js'
  * Collection of date utils.
  */
 export default class DateUtil {
+  #calendar = new Calendar()
+
   /**
    * Count days passed or days until the specified date.
    *
@@ -198,6 +200,26 @@ export default class DateUtil {
   }
 
   /**
+   * Get an array of strings representing the days of the week. Monday based.
+   * @param {string} locale A string with a BCP 47 language tag. The runtime's default locale is used when undefined is passed or when the specified locale identifier is unsupported.
+   * @param {NameStyle} style The representation of the weekday. Possible values are: "long", "short", "narrow". Default is "long".
+   * @returns {string[]} The array with the days of the week
+   */
+  getDayOfWeekNames (locale?: string, style: NameStyle = 'long'): string[] {
+    return this.#calendar.getDayOfWeekNames(locale, style)
+  }
+
+  /**
+   * Get an array of strings representing the months.
+   * @param {string} locale A string with a BCP 47 language tag. The runtime's default locale is used when undefined is passed or when the specified locale identifier is unsupported.
+   * @param {NameStyle} style The representation of the month. Possible values are: "long", "short", "narrow". Default is "long".
+   * @returns {string[]} The array with the months.
+   */
+  getMonthNames (locale?: string, style: NameStyle | NumericNameStyle = 'long'): string[] {
+    return this.#calendar.getMonthNames(locale, style)
+  }
+
+  /**
    * Convert the Sunday based number representing the day of the week to Monday based,
    * i.e. from 0 represents Sunday to 0 represents Monday.
    * @param {number} sundayBasedDay The day of the week, where 0 represents Sunday as in Date.getDay().
@@ -205,6 +227,6 @@ export default class DateUtil {
    * @throws {RangeError} Throws for numbers outside of range [0, 6].
    */
   toMondayBasedDayOfWeek (sundayBasedDay: number): number {
-    return toMondayBasedDayOfWeek(sundayBasedDay)
+    return this.#calendar.toMondayBasedDayOfWeek(sundayBasedDay)
   }
 }

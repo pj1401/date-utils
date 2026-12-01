@@ -31,4 +31,90 @@ describe('Calendar', () => {
       expect(() => calendar.toMondayBasedDayOfWeek(-1)).toThrow(RangeError)
     })
   })
+
+  describe('getDayOfWeekNames', () => {
+    test('en-GB', () => {
+      const calendar = new Calendar()
+      const expectedNames = [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ]
+      expect(calendar.getDayOfWeekNames('en-GB')).toEqual(expectedNames)
+      expect(calendar.getDayOfWeekNames('en-GB', 'short')).toEqual(expectedNames.map((name) => name.slice(0, 3)))
+      expect(calendar.getDayOfWeekNames('en-GB', 'narrow')).toEqual(expectedNames.map((name) => name.slice(0, 1)))
+    })
+    test('Throws RangeError for unsupported style', () => {
+      const calendar = new Calendar()
+      const unsupportedStyle = 'notAStyle'
+      // @ts-expect-error Testing type guarding.
+      expect(() => calendar.getDayOfWeekNames('sv-SE', unsupportedStyle)).toThrow(RangeError)
+      // @ts-expect-error Testing type guarding.
+      expect(() => calendar.getDayOfWeekNames('sv-SE', unsupportedStyle)).toThrow(`Value ${unsupportedStyle} out of range for getDayOfWeekNames style parameter`)
+    })
+    test('Throws error for style in upper case', () => {
+      const calendar = new Calendar()
+      const unsupportedStyle = 'SHORT'
+      // @ts-expect-error Testing type guarding.
+      expect(() => calendar.getDayOfWeekNames('sv-SE', unsupportedStyle)).toThrow(RangeError)
+      // @ts-expect-error Testing type guarding.
+      expect(() => calendar.getDayOfWeekNames('sv-SE', unsupportedStyle)).toThrow(`Value ${unsupportedStyle} out of range for getDayOfWeekNames style parameter`)
+    })
+    test('Throws error for invalid locale', () => {
+      const calendar = new Calendar()
+      expect(() => calendar.getDayOfWeekNames('isThisValidLocale?')).toThrow(RangeError)
+    })
+  })
+
+  describe('getMonthNames', () => {
+    test('en-GB', () => {
+      const calendar = new Calendar()
+      const expectedNames = [
+        'January',
+        'February',
+        'March',
+        'April',
+        'May',
+        'June',
+        'July',
+        'August',
+        'September',
+        'October',
+        'November',
+        'December',
+      ]
+      expect(calendar.getMonthNames('en-GB')).toEqual(expectedNames)
+      expect(calendar.getMonthNames('en-GB', 'narrow')).toEqual(expectedNames.map((name) => name.slice(0, 1)))
+    })
+    test('Numeric styles', () => {
+      const calendar = new Calendar()
+      const expectedNames = [
+        '01',
+        '02',
+        '03',
+        '04',
+        '05',
+        '06',
+        '07',
+        '08',
+        '09',
+        '10',
+        '11',
+        '12',
+      ]
+      expect(calendar.getMonthNames('en-GB', '2-digit')).toEqual(expectedNames)
+    })
+    test('Throws RangeError for unsupported style', () => {
+      const calendar = new Calendar()
+      const unsupportedStyle = '1'
+      // @ts-expect-error Testing type guarding.
+      expect(() => calendar.getMonthNames('sv-SE', unsupportedStyle)).toThrow(RangeError)
+      // @ts-expect-error Testing type guarding.
+      expect(() => calendar.getMonthNames('sv-SE', unsupportedStyle)).toThrow(`Value ${unsupportedStyle} out of range for getMonthNames style parameter`)
+    })
+  })
 })

@@ -38,6 +38,9 @@ const dateUtil = new DateUtil()
  - [countWorkingDays](#countworkingdays)
  - [addDays](#adddays)
  - [removeDays](#removedays)
+ - [getDayOfWeekNames](#getdayofweeknames)
+ - [getMonthNames](#getmonthnames)
+ - [toMondayBasedDayOfWeek](#tomondaybaseddayofweek)
 
 ### countDays
 
@@ -218,6 +221,26 @@ Remove days from the date. The returned date is a different instance from the da
 
 ```javaScript
 dateUtil.addDays(new Date('2025-01-03'), 10) // returns a Date object set to 2024-12-24
+```
+
+### getDayOfWeekNames
+
+**getDayOfWeekNames(locale?: string, style: NameStyle = 'long'): string[]**
+
+Get an array of strings representing the days of the week. Monday based.
+
+```javaScript
+dateUtil.getDayOfWeekNames('en-GB') // returns ['Monday', ..., 'Sunday']
+```
+
+### getMonthNames
+
+**getMonthNames(locale?: string, style: NameStyle = 'long'): string[]**
+
+Get an array of strings representing the months.
+
+```javaScript
+dateUtil.getMonthNames('en-GB') // returns ['January', ..., 'December']
 ```
 
 ### toMondayBasedDayOfWeek
