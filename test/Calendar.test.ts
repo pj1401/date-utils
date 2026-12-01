@@ -31,4 +31,20 @@ describe('Calendar', () => {
       expect(() => calendar.toMondayBasedDayOfWeek(-1)).toThrow(RangeError)
     })
   })
+
+  describe('getDaysOfWeekNames', () => {
+    test('en-GB, long (default locale and style)', () => {
+      const calendar = new Calendar()
+      const expectedNames = [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ]
+      expect(calendar.getDaysOfWeekNames()).toEqual(expectedNames)
+    })
+  })
 })

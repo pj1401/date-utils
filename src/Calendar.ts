@@ -1,4 +1,8 @@
 export default class Calendar {
+  getDaysOfWeekNames () {
+    throw new Error('Method not implemented.')
+  }
+
   /**
    * Convert the Sunday based number representing the day of the week to Monday based,
    * i.e. from 0 represents Sunday to 0 represents Monday.
