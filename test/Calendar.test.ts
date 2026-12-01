@@ -88,6 +88,7 @@ describe('Calendar', () => {
         'December',
       ]
       expect(calendar.getMonthNames('en-GB')).toEqual(expectedNames)
+      expect(calendar.getMonthNames('en-GB', 'narrow')).toEqual(expectedNames.map((name) => name.slice(0, 1)))
     })
     test('Numeric styles', () => {
       const calendar = new Calendar()
@@ -106,6 +107,14 @@ describe('Calendar', () => {
         '12',
       ]
       expect(calendar.getMonthNames('en-GB', '2-digit')).toEqual(expectedNames)
+    })
+    test('Throws RangeError for unsupported style', () => {
+      const calendar = new Calendar()
+      const unsupportedStyle = '1'
+      // @ts-expect-error Testing type guarding.
+      expect(() => calendar.getMonthNames('sv-SE', unsupportedStyle)).toThrow(RangeError)
+      // @ts-expect-error Testing type guarding.
+      expect(() => calendar.getMonthNames('sv-SE', unsupportedStyle)).toThrow(`Value ${unsupportedStyle} out of range for getMonthNames style parameter`)
     })
   })
 })
