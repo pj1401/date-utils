@@ -4,9 +4,8 @@
  * @version 1.0.0
  */
 
-import { NameStyle, NumericNameStyle } from './Calendar.js'
+import Calendar, { type NameStyle, type NumericNameStyle } from './Calendar.js'
 import Day from './Day.js'
-import { getDayOfWeekNames, getMonthNames, toMondayBasedDayOfWeek } from './index.js'
 import Month from './Month.js'
 import TimeInterval from './TimeInterval.js'
 import Week from './Week.js'
@@ -15,6 +14,8 @@ import Week from './Week.js'
  * Collection of date utils.
  */
 export default class DateUtil {
+  #calendar = new Calendar()
+
   /**
    * Count days passed or days until the specified date.
    *
@@ -205,7 +206,7 @@ export default class DateUtil {
    * @returns {string[]} The array with the days of the week
    */
   getDayOfWeekNames (locale?: string, style: NameStyle = 'long'): string[] {
-    return getDayOfWeekNames(locale, style)
+    return this.#calendar.getDayOfWeekNames(locale, style)
   }
 
   /**
@@ -215,7 +216,7 @@ export default class DateUtil {
    * @returns {string[]} The array with the months.
    */
   getMonthNames (locale?: string, style: NameStyle | NumericNameStyle = 'long'): string[] {
-    return getMonthNames(locale, style)
+    return this.#calendar.getMonthNames(locale, style)
   }
 
   /**
@@ -226,6 +227,6 @@ export default class DateUtil {
    * @throws {RangeError} Throws for numbers outside of range [0, 6].
    */
   toMondayBasedDayOfWeek (sundayBasedDay: number): number {
-    return toMondayBasedDayOfWeek(sundayBasedDay)
+    return this.#calendar.toMondayBasedDayOfWeek(sundayBasedDay)
   }
 }
