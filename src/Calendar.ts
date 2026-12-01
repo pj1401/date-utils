@@ -24,9 +24,9 @@ export default class Calendar {
   }
 
   #isNameStyle (style: string): boolean {
-    return this.#stringsAreEqual((style as NameStyle), 'long')
-      || this.#stringsAreEqual((style as NameStyle), 'short')
-      || this.#stringsAreEqual((style as NameStyle), 'narrow')
+    return this.#stringsAreEqual(style as NameStyle, 'long')
+      || this.#stringsAreEqual(style as NameStyle, 'short')
+      || this.#stringsAreEqual(style as NameStyle, 'narrow')
   }
 
   #stringsAreEqual (str1: string, str2: string): boolean {
@@ -54,8 +54,8 @@ export default class Calendar {
   }
 
   #isNumericStyle (style: string): boolean {
-    return this.#stringsAreEqual((style as NumericNameStyle), 'numeric')
-      || this.#stringsAreEqual((style as NumericNameStyle), '2-digit')
+    return this.#stringsAreEqual(style as NumericNameStyle, 'numeric')
+      || this.#stringsAreEqual(style as NumericNameStyle, '2-digit')
   }
 
   /**
