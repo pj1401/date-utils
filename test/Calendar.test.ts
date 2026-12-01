@@ -48,7 +48,9 @@ describe('Calendar', () => {
     })
     test('Throws RangeError for unsupported style', () => {
       const calendar = new Calendar()
+      // @ts-expect-error Testing type guarding.
       expect(() => calendar.getDayOfWeekNames('sv-SE', 'notAStyle')).toThrow(RangeError)
+      // @ts-expect-error Testing type guarding.
       expect(() => calendar.getDayOfWeekNames('sv-SE', 'notAStyle')).toThrow('Value notAStyle out of range for getDayOfWeekNames style parameter')
     })
   })
