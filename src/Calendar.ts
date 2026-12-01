@@ -1,4 +1,5 @@
 type NameStyle = 'long' | 'short' | 'narrow'
+type NumericNameStyle = 'numeric' | '2-digit'
 
 export default class Calendar {
   /**
@@ -38,10 +39,23 @@ export default class Calendar {
    * @param {NameStyle} style The representation of the month. Possible values are: "long", "short", "narrow". Default is "long".
    * @returns {string[]} The array with the months.
    */
-  getMonthNames (locale?: string, style: NameStyle = 'long'): string[] {
-    this.#validateNameStyle(style)
+  getMonthNames (locale?: string, style: NameStyle | NumericNameStyle = 'long'): string[] {
+    this.#validateMonthStyle(style)
     const formatter = new Intl.DateTimeFormat(locale, { month: style, timeZone: 'UTC' })
     return Array.from({ length: 12 }, (_, i) => formatter.format(new Date(Date.UTC(2026, i, 1))))
+  }
+
+  #validateMonthStyle (style: NameStyle | NumericNameStyle) {
+    const isNameStyle = this.#isNameStyle(style)
+    const isNumericStyle = this.#isNumericStyle(style)
+    if (!(isNameStyle || isNumericStyle)) {
+      throw new RangeError(`Value ${style} out of range for getMonthNames style parameter`)
+    }
+  }
+
+  #isNumericStyle (style: string): boolean {
+    return this.#stringsAreEqual((style as NumericNameStyle), 'numeric')
+      || this.#stringsAreEqual((style as NumericNameStyle), '2-digit')
   }
 
   /**
