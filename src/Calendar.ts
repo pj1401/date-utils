@@ -1,22 +1,35 @@
 type NameStyle = 'long' | 'short' | 'narrow'
 
 export default class Calendar {
-  getDayOfWeekNames (locale?: string, style: NameStyle = 'long') {
-    this.#isNameStyle(style)
+  /**
+   * Get an array of strings representing the days of the week. Monday based.
+   * @param {string} locale A string with a BCP 47 language tag. The runtime's default locale is used when undefined is passed or when the specified locale identifier is unsupported.
+   * @param {NameStyle} style The representation of the weekday. Possible values are: "long", "short", "narrow". Default is "long".
+   * @returns {string[]} The array with the days of the week
+   */
+  getDayOfWeekNames (locale?: string, style: NameStyle = 'long'): string[] {
+    this.#validateNameStyle(style)
     const formatter = new Intl.DateTimeFormat(locale, { weekday: style, timeZone: 'UTC' })
     // 5 January 2026 is a Monday, so the array starts with Monday
     return Array.from({ length: 7 }, (_, i) => formatter.format(new Date(Date.UTC(2026, 0, 5 + i))))
   }
 
-  #isNameStyle (style: NameStyle): style is NameStyle {
-    if (!(this.#stringsAreEqual((style as NameStyle), 'long') || this.#stringsAreEqual((style as NameStyle), 'short') || this.#stringsAreEqual((style as NameStyle), 'narrow'))) {
+  #validateNameStyle (style: NameStyle): style is NameStyle {
+    const isNameStyle = this.#isNameStyle(style)
+    if (!isNameStyle) {
       throw new RangeError(`Value ${style} out of range for getDayOfWeekNames style parameter`)
     }
-    return (this.#stringsAreEqual((style as NameStyle), 'long') || this.#stringsAreEqual((style as NameStyle), 'short') || this.#stringsAreEqual((style as NameStyle), 'narrow'))
+    return isNameStyle
   }
 
-  #stringsAreEqual (str1: string, str2: string) {
-    return str1.localeCompare(str2, 'en', { sensitivity: 'base' }) === 0
+  #isNameStyle (style: string): boolean {
+    return this.#stringsAreEqual((style as NameStyle), 'long')
+      || this.#stringsAreEqual((style as NameStyle), 'short')
+      || this.#stringsAreEqual((style as NameStyle), 'narrow')
+  }
+
+  #stringsAreEqual (str1: string, str2: string): boolean {
+    return str1.localeCompare(str2, 'en', { sensitivity: 'case' }) === 0
   }
 
   /**
