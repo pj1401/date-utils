@@ -27,6 +27,7 @@ const dateUtil = new DateUtil()
  - [getOrdinalDate](#getordinaldate)
  - [getDaysBetween](#getdaysbetween)
  - [getDatesBetween](#getdatesbetween)
+ - [getRandomDate](#getrandomdate)
  - [getDaysInMonth](#getdaysinmonth)
  - [getFirstDayOfMonth](#getfirstdayofmonth)
  - [getMonthDays](#getmonthdays)
@@ -95,6 +96,18 @@ Get an array of dates between two dates, inclusive.
 
 ```javaScript
 dateUtil.getDatesBetween(new Date('2025-10-25'), new Date('2025-11-02'))
+```
+
+### getRandomDate
+
+**getRandomDate(startDate: Date, endDate: Date): Date**
+
+Pick a calendar day at random, including both endpoints. Like `getDatesBetween`,
+this uses the UTC dates of the inputs and returns a new Date at local midnight.
+Invalid dates and reversed intervals throw a RangeError.
+
+```javaScript
+dateUtil.getRandomDate(new Date('2024-02-28'), new Date('2024-03-01'))
 ```
 
 ### getDaysInMonth
