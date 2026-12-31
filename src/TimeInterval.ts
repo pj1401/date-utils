@@ -23,12 +23,11 @@ export default class TimeInterval {
   }
 
   /**
-   * Get the dates in the time interval.
+   * Get the boundaries of the interval at midnight UTC.
    *
-   * @returns {Date[]} An array of Date objects.
+   * @returns {[Date, Date]} Copies of the starting and ending days.
    */
-  getDatesBetween (): Date[] {
-    const dates = []
+  #getBounds (): [Date, Date] {
     const currentDate = new Date(this.startDate)
     const finalDate = new Date(this.endDate)
     currentDate.setUTCHours(0, 0, 0, 0)
@@ -37,6 +36,39 @@ export default class TimeInterval {
     if (currentDate > finalDate) {
       throw new RangeError('The start date must be earlier than the end date.')
     }
+
+    return [currentDate, finalDate]
+  }
+
+  /**
+   * Select one day without constructing an array of all days in the interval.
+   *
+   * @returns {Date} The selected date at local midnight.
+   */
+  getRandomDate (): Date {
+    const [start, end] = this.#getBounds()
+    const millisecondsPerDay = 1000 * 60 * 60 * 24
+    const days = (end.getTime() - start.getTime()) / millisecondsPerDay + 1
+
+    if (!Number.isFinite(days)) {
+      throw new RangeError('Both dates must be valid.')
+    }
+
+    start.setUTCDate(start.getUTCDate() + Math.floor(Math.random() * days))
+    const result = new Date(0)
+    result.setFullYear(start.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate())
+    result.setHours(0, 0, 0, 0)
+    return result
+  }
+
+  /**
+   * Get the dates in the time interval.
+   *
+   * @returns {Date[]} An array of Date objects.
+   */
+  getDatesBetween (): Date[] {
+    const dates = []
+    const [currentDate, finalDate] = this.#getBounds()
 
     // Use a re-assignable variable for the while loop. Linter complains otherwise.
     let currentTimestamp = currentDate.getTime()

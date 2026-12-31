@@ -5,7 +5,7 @@
  * @version 1.0.0
  */
 
-import { describe, expect, test } from '@jest/globals'
+import { describe, expect, jest, test } from '@jest/globals'
 import DateUtil from '../src/DateUtil.js'
 
 describe('DateUtil', () => {
@@ -87,6 +87,38 @@ describe('DateUtil', () => {
       }
       expect(result).toHaveLength(9)
       expect(result).toEqual(expectedResult)
+    })
+  })
+
+  describe('getRandomDate', () => {
+    const dateUtil = new DateUtil()
+
+    test('Includes both endpoints and leap day without changing the inputs', () => {
+      const start = new Date('2024-02-28T12:00:00Z')
+      const end = new Date('2024-03-01T03:00:00Z')
+      const random = jest.spyOn(Math, 'random')
+      try {
+        random.mockReturnValueOnce(0).mockReturnValueOnce(0.5).mockReturnValueOnce(0.999)
+        expect(dateUtil.getRandomDate(start, end)).toEqual(new Date(2024, 1, 28))
+        expect(dateUtil.getRandomDate(start, end)).toEqual(new Date(2024, 1, 29))
+        expect(dateUtil.getRandomDate(start, end)).toEqual(new Date(2024, 2, 1))
+      } finally {
+        random.mockRestore()
+      }
+      expect(start).toEqual(new Date('2024-02-28T12:00:00Z'))
+      expect(end).toEqual(new Date('2024-03-01T03:00:00Z'))
+    })
+
+    test('Returns the only day in a single-day interval', () => {
+      const date = new Date('2025-10-26')
+      expect(dateUtil.getRandomDate(date, date)).toEqual(new Date(2025, 9, 26))
+    })
+
+    test('Rejects reversed or invalid intervals', () => {
+      const start = new Date('2025-10-26')
+      const end = new Date('2025-10-25')
+      expect(() => dateUtil.getRandomDate(start, end)).toThrow(RangeError)
+      expect(() => dateUtil.getRandomDate(new Date(NaN), end)).toThrow(RangeError)
     })
   })
 

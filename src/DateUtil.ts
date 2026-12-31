@@ -74,6 +74,18 @@ export default class DateUtil {
   }
 
   /**
+   * Get a random date between two dates, inclusive.
+   *
+   * @param {Date} startDate - The starting date.
+   * @param {Date} endDate - The end date.
+   * @returns {Date} The selected date at local midnight.
+   */
+  getRandomDate (startDate: Date, endDate: Date): Date {
+    const timeInterval = new TimeInterval(startDate, endDate)
+    return timeInterval.getRandomDate()
+  }
+
+  /**
    * Get the number of days in the month, depending on the year.
    * @param {number} year The year the month is in.
    * @param {number} month The number representing the month. Zero-based, 0 represents January.
